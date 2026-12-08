@@ -68,7 +68,7 @@ def main():
     torch.autograd.set_detect_anomaly(True)  # Enable anomaly detection
 
     dataset = SAM3DPartDataset(
-        data_files="/root/public-read/partgen_data",
+        data_files=PART_DATA_ROOT,  # set SAM3D_PART_DATA
     )
 
     config_file = f"checkpoints/hf-download/checkpoints/pipeline.yaml"
@@ -109,11 +109,9 @@ def main():
     pipeline.models['ss_generator'] = get_peft_model(pipeline.models['ss_generator'], trellis_peft_config)
     pipeline.models['ss_generator'].print_trainable_parameters()
 
-    xyz_states = torch.load("/root/jiahao/code/trellis1-VAE/outputs/ss_dense_only_xyz_vae_v1/ckpts/encoder_ema0.9999_step0060000.pt", map_location=torch.device('cpu'))
+    xyz_states = torch.load(os.environ.get("SAM3D_XYZ_ENCODER", "checkpoints/vae/xyz_encoder.pt"), map_location=torch.device('cpu'))
     pipeline.models['ss_encoder_xyz'].load_state_dict({k: v for k, v in xyz_states.items()}, True)
     
-    # xyz_states = torch.load("/root/jiahao/code/trellis1-VAE/outputs/ss_dense_only_xyz_vae_v1/ckpts/decoder_ema0.9999_step0060000.pt", map_location=torch.device('cpu'))
-    # pipeline.models['ss_decoder_xyz'].load_state_dict({k: v for k, v in xyz_states.items()}, True)
 
     # pipeline.models["ss_generator"].
     ss_states = torch.load("checkpoints/lora_part_ss_poinitcondition_xyz/epoch=17-step=26000.ckpt", map_location=torch.device('cpu')) 

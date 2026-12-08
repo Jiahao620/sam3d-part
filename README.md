@@ -171,8 +171,9 @@ EU, UK, or South Korea.
   models are cached, launch with `HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1`
   (or set `HF_ENDPOINT` to a mirror for the first download).
 * Training entry points (`train_sam3d_part_ss.py`, `dataset.py`) are included
-  only because the app imports helper functions from them; their data paths
-  point to internal storage and they are not runnable as released.
+  only because the app imports helper functions from them. The training data
+  is not released: the scripts read its location from `SAM3D_PART_DATA` /
+  `SAM3D_OBJECT_LATENTS` and are not runnable without it.
 
 ## Citation
 

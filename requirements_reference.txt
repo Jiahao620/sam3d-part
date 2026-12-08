@@ -63,7 +63,7 @@ contourpy==1.3.3
 cramjam==2.11.0
 crcmod==1.7
 cryptography==46.0.5
-cubvh @ file:///root/chongjie/code/floodfill/3d-party/cubvh
+cubvh @ git+https://github.com/ashawkey/cubvh.git
 cuda-bindings==13.2.0
 cuda-pathfinder==1.5.0
 cuda-python==12.1.0
@@ -286,7 +286,7 @@ optimum==1.18.1
 optree==0.14.1
 orjson==3.10.0
 overrides==7.7.0
-packaging @ file:///home/conda/feedstock_root/build_artifacts/packaging_1733203243479/work
+packaging==24.2
 Panda3D==1.10.16
 panda3d-gltf==1.2.1
 panda3d-simplepbr==0.13.1

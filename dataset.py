@@ -14,6 +14,10 @@ from torch.utils.data import DataLoader
 from loguru import logger
 import torch
 from typing import *
+
+# The training data is not part of this repository. Point these at your own copies.
+PART_DATA_ROOT = os.environ.get("SAM3D_PART_DATA", "data/part_dataset")
+OBJECT_LATENT_ROOT = os.environ.get("SAM3D_OBJECT_LATENTS", "data/object_latents")
 if not hasattr(np, '_core'):
     sys.modules['numpy._core'] = np.core
     sys.modules['numpy._core.multiarray'] = np.core.multiarray
@@ -24,7 +28,7 @@ class BoundingBoxError(Exception):
     pass
 
 class SAM3DDataset(Dataset):
-    def __init__(self, data_files="/root/csz/data_partcrafter/LASA1M_SAM_LATENTS", 
+    def __init__(self, data_files=OBJECT_LATENT_ROOT, 
                     task='rgba', random_sample=-1, num_views=1):
         
         self.latent_files = os.path.join(data_files, '42447226')
@@ -264,7 +268,7 @@ def blender_world_normal_2_camera(normals_world: np.ndarray, c2w: np.ndarray) ->
     return normals_camera
 
 class SAM3DPartDataset(Dataset):
-    def __init__(self, data_files="/root/jiahao/code/sam-3d-objects/partgen_data", 
+    def __init__(self, data_files=PART_DATA_ROOT, 
                     task='rgb', part_cache=False, random_sample=-1, num_views=1, test_mode=False):
         
         self.data_files = os.path.join(data_files, 'part_renders')
@@ -428,7 +432,7 @@ def part_custom_collate(batch):
     return batch_data_dict
 
 class SAM3DPartDataset_ultrashape(Dataset):
-    def __init__(self, data_files="/root/jiahao/code/sam-3d-objects/partgen_data", 
+    def __init__(self, data_files=PART_DATA_ROOT, 
                     task='rgb', part_cache=False, random_sample=-1, num_views=1, test_mode=False):
         
         self.data_files = os.path.join(data_files, 'part_renders')
@@ -657,7 +661,7 @@ class SAM3DPartDataset_hunyuan3d(Dataset):
     - Returns raw_image + prompt_points instead of masked image
       (SAM inference happens on GPU in the pipeline, not here)
     """
-    def __init__(self, data_files="/root/jiahao/code/sam-3d-objects/partgen_data",
+    def __init__(self, data_files=PART_DATA_ROOT,
                     task='rgb', part_cache=False, random_sample=-1, num_views=1,
                     test_mode=False, min_prompt_points=3, max_prompt_points=5,
                     min_neg_points=2, max_neg_points=5):
@@ -666,7 +670,7 @@ class SAM3DPartDataset_hunyuan3d(Dataset):
 
         # # Filter samples: only keep those with status == "good" in the CSV
         # import csv
-        # csv_path = "/root/jiahao/code/sam-3d-objects/dataset_toolkits/data_csv/partsegmentation_0316_490k.csv"
+        # csv_path = "path/to/quality_filter.csv"
         # good_set = set()
         # with open(csv_path, 'r') as f:
         #     reader = csv.DictReader(f)
@@ -908,8 +912,7 @@ if __name__ == '__main__':
     os.makedirs(output_dir, exist_ok=True)
     
     dataset = SAM3DPartDataset_ultrashape(
-        # data_files="/root/public-read/partgen_data",
-        data_files="/root/public-read/partgen_xl_data",
+        data_files=PART_DATA_ROOT,
         task='rgb',
         part_cache=True,
     )
